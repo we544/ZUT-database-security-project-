@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Student search: injection demo</h2>
+<p>Runs only against this practice database. Try the same input in both modes, for example <code>zzz' OR 1=1 -- </code> or
+<code>zzz' UNION SELECT 0, username, role FROM app_accounts -- </code></p>
+<form method="get"><input name="q" value="{{ q }}" placeholder="Student name" style="width:55%">
+<select name="mode"><option value="secure" {{ 'selected' if mode=='secure' }}>Secure (parameterised)</option>
+<option value="vulnerable" {{ 'selected' if mode=='vulnerable' }}>Vulnerable (string joining)</option></select>
+<button>Search</button></form>
+{% if sql_shown %}<p>SQL used:<br><code>{{ sql_shown }}</code></p>{% endif %}
+{% if error %}<div class="msg error">{{ error }}</div>{% endif %}
+{% if q %}<p><strong>{{ rows|length }}</strong> row(s) returned.</p>
+<table><tr><th>ID / col 1</th><th>Name / col 2</th><th>Program / col 3</th></tr>
+{% for r in rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor %}</table>{% endif %}</div>
+{% endblock %}
